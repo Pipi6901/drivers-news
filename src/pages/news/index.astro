@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import NewsCard from '../../components/NewsCard.astro';
+import { SITE } from '../../config';
+import { getPublishedNews } from '../../lib/news';
+
+const news = await getPublishedNews();
+---
+
+<Base title="CDL job guides" description={`Practical job guides from ${SITE.name}.`}>
+	<div class="page-head">
+		<span class="label">Archive</span>
+		<h1>CDL job guides</h1>
+		<p class="lede">Practical reading for choosing a job and preparing for the hiring process.</p>
+	</div>
+
+	{
+		news.length === 0 ? (
+			<p class="empty">No stories published yet.</p>
+		) : (
+			<ul class="grid three listing">
+				{news.map((entry) => (
+					<li>
+						<NewsCard entry={entry} level={2} />
+					</li>
+				))}
+			</ul>
+		)
+	}
+</Base>

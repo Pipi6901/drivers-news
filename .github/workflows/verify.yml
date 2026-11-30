@@ -1,0 +1,53 @@
+name: Verify website
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22.23.5'
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - name: Verify article pages and local links
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import { existsSync, readdirSync, readFileSync } from 'node:fs';
+          import { join } from 'node:path';
+          const pages = readdirSync('dist/news', { withFileTypes: true })
+            .filter((entry) => entry.isDirectory());
+          assert.equal(pages.length, 10, 'Expected ten article pages');
+          for (const page of pages) {
+            const html = readFileSync(join('dist/news', page.name, 'index.html'), 'utf8');
+            assert.ok(html.includes('https://cdlscan.com/'), page.name);
+            assert.ok(!html.includes('#/news/'), page.name);
+            assert.ok(!html.includes('SAMPLE:'), page.name);
+            for (const match of html.matchAll(/(?:href|src)="(\/[^"#?]*)(?:[#?][^"]*)?"/g)) {
+              const path = match[1].endsWith('/') ? match[1] + 'index.html' : match[1];
+              assert.ok(existsSync(join('dist', path)), page.name + ' links to missing ' + path);
+            }
+          }
+          console.log('Verified ten articles, CDLscan links and local assets.');
+          NODE
+      - uses: actions/upload-artifact@v7
+        with:
+          name: website-dist
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7

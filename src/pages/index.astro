@@ -1,0 +1,164 @@
+---
+import Base from '../layouts/Base.astro';
+import HeroSlider from '../components/HeroSlider.astro';
+import Icon from '../components/Icon.astro';
+import JobsCta from '../components/JobsCta.astro';
+import Media from '../components/Media.astro';
+import NewsCard from '../components/NewsCard.astro';
+import OrangeCard from '../components/OrangeCard.astro';
+import PhotoCard from '../components/PhotoCard.astro';
+import { AUTHORS, CATEGORIES, CATEGORY_SLUGS, SITE } from '../config';
+import { getPublishedNews, newsPath, type NewsEntry } from '../lib/news';
+import { organizationLd, websiteLd } from '../lib/schema';
+import { formatShortDate } from '../lib/site';
+
+const site = Astro.site!;
+const news = await getPublishedNews();
+
+// Sections take stories from different places in the list. With few stories the list wraps around,
+// so the layout never has holes; with many stories nothing repeats.
+const take = (start: number, count: number): NewsEntry[] =>
+	news.length === 0 ? [] : Array.from({ length: Math.min(count, news.length) }, (_, i) => news[(start + i) % news.length]);
+
+const slides = take(0, 5);
+const [featured] = take(5, 1);
+const [orange] = take(6, 1);
+const [photo] = take(7, 1);
+const recent = take(0, 6);
+const strip = take(8, 3);
+const picks = take(2, 6);
+
+const jobTypes = [
+	{ key: 'local', label: 'Local', icon: 'home', text: 'Home daily' },
+	{ key: 'otr', label: 'OTR', icon: 'road', text: 'Long haul' },
+	{ key: 'owner', label: 'Owner-operator', icon: 'truck', text: 'Your own truck' },
+	{ key: 'new', label: 'New CDL', icon: 'cap', text: 'Just licensed' },
+] as const;
+---
+
+<Base
+	fullTitle
+	title={`${SITE.name}: ${SITE.tagline}`}
+	description={SITE.description}
+	path="/"
+	jsonLd={[organizationLd(site), websiteLd(site)]}
+>
+	<h1 class="sr-only">{SITE.tagline}</h1>
+
+	{
+		news.length === 0 ? (
+			<p class="empty">No stories published yet. Check back soon.</p>
+		) : (
+			<>
+				<HeroSlider entries={slides} />
+
+				<div class="row3">
+					{featured && <PhotoCard entry={featured} />}
+
+					<div class="col-stack">
+						{orange && <OrangeCard entry={orange} />}
+						{photo && <NewsCard entry={photo} level={3} compact />}
+					</div>
+
+					<section class="widget recent" aria-labelledby="recent-title">
+						<div class="widget-head">
+							<Icon name="clock" size={16} />
+							<h2 id="recent-title">Latest guides</h2>
+							<a class="btn-ghost" href="/news/">All</a>
+						</div>
+						<ul class="recent-list">
+							{recent.map((entry) => (
+								<li>
+									<a class="recent-item" href={newsPath(entry.data.slug)}>
+										<span class="thumb">
+											<Media entry={entry} />
+										</span>
+										<span class="rt">
+											<strong>{entry.data.title}</strong>
+											<span class="when">{formatShortDate(entry.data.publishedAt)}</span>
+										</span>
+									</a>
+								</li>
+							))}
+						</ul>
+					</section>
+				</div>
+
+				<section class="strip" aria-label="More to read">
+					<span class="strip-icon" aria-hidden="true">
+						<Icon name="bolt" size={20} />
+					</span>
+					{strip.map((entry) => (
+						<article class="strip-card">
+							<Media entry={entry} fill />
+							<h3>
+								<a class="stretch" href={newsPath(entry.data.slug)}>
+									{entry.data.title}
+								</a>
+							</h3>
+							<p class="by">by {AUTHORS[entry.data.author].name}</p>
+						</article>
+					))}
+				</section>
+
+				<div class="row2">
+					<section class="widget dark" aria-labelledby="picks-title" data-scroller-root>
+						<div class="widget-head">
+							<Icon name="star" size={16} />
+							<h2 id="picks-title">Editors’ picks</h2>
+							<div class="arrows">
+								<button class="sq" type="button" data-scroll="prev" aria-label="Previous picks">
+									<Icon name="chevron-left" size={14} />
+								</button>
+								<button class="sq" type="button" data-scroll="next" aria-label="Next picks">
+									<Icon name="chevron-right" size={14} />
+								</button>
+							</div>
+						</div>
+						<div class="scroller picks" data-scroller tabindex="0">
+							{picks.map((entry) => (
+								<article class="pick">
+									<div class="pick-top">
+										<span class="pick-cat">{CATEGORIES[entry.data.category].name}</span>
+										<time datetime={entry.data.publishedAt.toISOString()}>{formatShortDate(entry.data.publishedAt)}</time>
+									</div>
+									<h3>
+										<a href={newsPath(entry.data.slug)}>{entry.data.title}</a>
+									</h3>
+									<p>{entry.data.description}</p>
+								</article>
+							))}
+						</div>
+					</section>
+
+					<section class="widget" aria-labelledby="jobs-title">
+						<div class="widget-head">
+							<Icon name="briefcase" size={16} />
+							<h2 id="jobs-title">Find a driver job</h2>
+							<a class="btn-ghost" href={SITE.jobsUrl} data-cta="jobs" data-placement="home-widget-all">All jobs</a>
+						</div>
+						<ul class="jobs-grid">
+							{jobTypes.map((job) => (
+								<li>
+									<a href={SITE.jobsUrl} data-cta="jobs" data-placement={`home-widget-${job.key}`}>
+										<span class="jt-label">{job.label}</span>
+										<Icon name={job.icon} size={34} />
+										<span class="jt-text">{job.text}</span>
+									</a>
+								</li>
+							))}
+						</ul>
+					</section>
+				</div>
+
+				<div class="loadmore">
+					<span>{news.length} {news.length === 1 ? 'guide' : 'guides'}</span>
+					<a href="/news/">Load more</a>
+					<span>{CATEGORY_SLUGS.length} topics</span>
+				</div>
+			</>
+		)
+	}
+
+	{news.length === 0 && <JobsCta placement="home-empty" />}
+</Base>

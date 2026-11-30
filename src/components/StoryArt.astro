@@ -1,0 +1,162 @@
+---
+import type { CategorySlug } from '../config';
+
+// A drawn illustration used when a story has no photo of its own.
+// One scene per category: a road with a truck, plus a motif that tells the topic.
+interface Props {
+	category: CategorySlug;
+}
+const { category } = Astro.props;
+
+const palette: Record<CategorySlug, { top: string; bottom: string; accent: string }> = {
+	'cdl-rules-fmcsa': { top: '#1b3861', bottom: '#2f69a8', accent: '#f5b301' },
+	'getting-your-cdl': { top: '#16443a', bottom: '#2f8a68', accent: '#f5b301' },
+	'pay-jobs': { top: '#33266a', bottom: '#6b4fc4', accent: '#f5b301' },
+	'carrier-news': { top: '#2a2f3a', bottom: '#5a6171', accent: '#f5b301' },
+	'accidents-road-news': { top: '#5b1b1b', bottom: '#b8402f', accent: '#f5b301' },
+	'trucks-equipment': { top: '#15171c', bottom: '#3b404c', accent: '#f5b301' },
+	'owner-operator': { top: '#6a3400', bottom: '#cc7a1e', accent: '#14161b' },
+	'life-on-the-road': { top: '#0d1532', bottom: '#2b3e85', accent: '#f5b301' },
+};
+const p = palette[category];
+---
+
+<div class="art" style={`--art-top:${p.top};--art-bottom:${p.bottom}`} aria-hidden="true">
+	<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMax slice" focusable="false">
+		<!-- sun / moon -->
+		<circle cx="655" cy="92" r="72" fill="#fff" opacity=".07"></circle>
+		<circle cx="655" cy="92" r="38" fill="#fff" opacity=".16"></circle>
+
+		{
+			category === 'life-on-the-road' && (
+				<g fill="#fff" opacity=".8">
+					<circle cx="90" cy="48" r="2.5" />
+					<circle cx="210" cy="86" r="2" />
+					<circle cx="330" cy="40" r="3" />
+					<circle cx="470" cy="76" r="2" />
+					<circle cx="540" cy="34" r="2.5" />
+					<circle cx="760" cy="150" r="2" />
+				</g>
+			)
+		}
+
+		<!-- topic motif (left half of the picture) -->
+		{
+			category === 'cdl-rules-fmcsa' && (
+				<g transform="translate(115 62)">
+					<rect x="46" y="118" width="10" height="148" fill="#cfd3da" />
+					<rect width="102" height="122" rx="12" fill="#f5b301" />
+					<path d="M26 62 l18 18 l36 -40" stroke="#14161b" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+				</g>
+			)
+		}
+		{
+			category === 'getting-your-cdl' && (
+				<g transform="translate(70 92)">
+					<rect width="226" height="144" rx="14" fill="#f6f4ef" />
+					<rect width="226" height="30" rx="14" fill="#f5b301" />
+					<rect y="16" width="226" height="14" fill="#f5b301" />
+					<circle cx="62" cy="86" r="25" fill="#c6c1b4" />
+					<rect x="104" y="64" width="92" height="12" rx="6" fill="#14161b" />
+					<rect x="104" y="88" width="68" height="10" rx="5" fill="#9aa0ab" />
+					<rect x="26" y="120" width="174" height="10" rx="5" fill="#9aa0ab" />
+				</g>
+			)
+		}
+		{
+			category === 'pay-jobs' && (
+				<g>
+					<circle cx="205" cy="172" r="64" fill="#f5b301" stroke="#b98400" stroke-width="8" />
+					<circle cx="205" cy="172" r="46" fill="none" stroke="#b98400" stroke-width="5" />
+					<text x="205" y="198" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="74" fill="#8a6200">
+						$
+					</text>
+					<circle cx="112" cy="236" r="44" fill="#f5b301" stroke="#b98400" stroke-width="7" opacity=".95" />
+					<text x="112" y="256" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="52" fill="#8a6200">
+						$
+					</text>
+				</g>
+			)
+		}
+		{
+			category === 'carrier-news' && (
+				<g transform="translate(52 128)">
+					<polygon points="0,62 120,10 240,62" fill="#aeb3bd" />
+					<rect y="62" width="240" height="136" fill="#d9dce2" />
+					<rect x="14" y="116" width="50" height="82" fill="#6a7080" />
+					<rect x="95" y="116" width="50" height="82" fill="#6a7080" />
+					<rect x="176" y="116" width="50" height="82" fill="#6a7080" />
+					<rect x="16" y="78" width="208" height="14" fill="#f5b301" />
+				</g>
+			)
+		}
+		{
+			category === 'accidents-road-news' && (
+				<g>
+					<path d="M140 52 L228 206 H52 Z" fill="#f5b301" stroke="#14161b" stroke-width="8" stroke-linejoin="round" />
+					<text x="140" y="188" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="104" fill="#14161b">
+						!
+					</text>
+					<path d="M252 326 l16 -52 l16 52 z" fill="#ff6a2b" />
+					<rect x="258" y="298" width="20" height="9" fill="#fff" />
+					<path d="M290 326 l16 -52 l16 52 z" fill="#ff6a2b" />
+					<rect x="296" y="298" width="20" height="9" fill="#fff" />
+				</g>
+			)
+		}
+		{
+			category === 'trucks-equipment' && (
+				<g transform="translate(168 186)">
+					<circle r="62" fill="none" stroke="#f5b301" stroke-width="26" stroke-dasharray="17 17" />
+					<circle r="48" fill="#f5b301" />
+					<circle r="22" fill="#15171c" />
+				</g>
+			)
+		}
+		{
+			category === 'owner-operator' && (
+				<g transform="translate(96 70)">
+					<rect width="124" height="256" rx="12" fill="#f4f1ea" />
+					<rect x="16" y="20" width="92" height="54" rx="7" fill="#14161b" />
+					<rect x="26" y="34" width="52" height="10" rx="3" fill="#f5b301" />
+					<rect x="26" y="52" width="36" height="8" rx="3" fill="#9aa0ab" />
+					<rect x="16" y="96" width="92" height="12" rx="6" fill="#d8d3c7" />
+					<path d="M124 120 q60 0 60 60 v52" stroke="#14161b" stroke-width="11" fill="none" stroke-linecap="round" />
+					<rect x="168" y="228" width="32" height="20" rx="5" fill="#14161b" />
+				</g>
+			)
+		}
+		{
+			category === 'life-on-the-road' && (
+				<g transform="translate(112 84)">
+					<rect x="56" y="118" width="10" height="124" fill="#cfd3da" />
+					<rect width="122" height="122" rx="14" fill="#2a6fd6" />
+					<text x="61" y="96" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="92" fill="#fff">
+						P
+					</text>
+				</g>
+			)
+		}
+
+		<!-- road -->
+		<rect x="0" y="330" width="800" height="120" fill="#0b0d11" opacity=".5"></rect>
+		<rect x="0" y="326" width="800" height="6" fill="#fff" opacity=".18"></rect>
+		<line x1="0" y1="396" x2="800" y2="396" stroke="#fff" stroke-opacity=".55" stroke-width="6" stroke-dasharray="48 36"></line>
+
+		<!-- truck -->
+		<g transform="translate(318 0)">
+			<rect x="0" y="232" width="300" height="100" rx="6" fill="#f4f1ea"></rect>
+			<rect x="0" y="298" width="300" height="14" fill={p.accent}></rect>
+			<path d="M306 258 h60 q26 0 40 28 l12 26 v24 h-112 z" fill={p.accent}></path>
+			<path d="M344 266 h20 q14 0 24 18 h-44 z" fill="#d6e7f7" opacity=".92"></path>
+			<rect x="392" y="322" width="26" height="10" rx="3" fill="#14161b"></rect>
+			<rect x="330" y="316" width="44" height="14" rx="6" fill="#8a8f99"></rect>
+			<circle cx="44" cy="336" r="22" fill="#0d0f13"></circle>
+			<circle cx="44" cy="336" r="9" fill="#9aa0ab"></circle>
+			<circle cx="104" cy="336" r="22" fill="#0d0f13"></circle>
+			<circle cx="104" cy="336" r="9" fill="#9aa0ab"></circle>
+			<circle cx="366" cy="336" r="22" fill="#0d0f13"></circle>
+			<circle cx="366" cy="336" r="9" fill="#9aa0ab"></circle>
+		</g>
+	</svg>
+</div>

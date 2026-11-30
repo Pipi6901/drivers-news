@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import NewsCard from '../../components/NewsCard.astro';
+import { AUTHOR_SLUGS, AUTHORS, type AuthorSlug } from '../../config';
+import { getPublishedNews, type NewsEntry } from '../../lib/news';
+
+export async function getStaticPaths() {
+	const news = await getPublishedNews();
+	return AUTHOR_SLUGS.map((slug) => ({
+		params: { author: slug },
+		props: { slug, posts: news.filter((entry) => entry.data.author === slug) },
+	}));
+}
+
+interface Props {
+	slug: AuthorSlug;
+	posts: NewsEntry[];
+}
+
+const { slug, posts } = Astro.props;
+const author = AUTHORS[slug];
+---
+
+<Base title={author.name} description={author.bio} noindex={posts.length === 0}>
+	<div class="page">
+		<span class="chip">Author</span>
+		<h1>{author.name}</h1>
+		<p class="lede">{author.bio}</p>
+	</div>
+
+	<div class="listing">
+		{
+			posts.length === 0 ? (
+				<p class="empty">No stories yet.</p>
+			) : (
+				<ul class="grid three">
+					{posts.map((entry) => (
+						<li>
+							<NewsCard entry={entry} level={2} />
+						</li>
+					))}
+				</ul>
+			)
+		}
+	</div>
+</Base>

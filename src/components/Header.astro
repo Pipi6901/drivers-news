@@ -1,0 +1,40 @@
+---
+import { CATEGORIES, CATEGORY_SLUGS, SITE } from '../config';
+import { categoryPath } from '../lib/news';
+import Icon from './Icon.astro';
+
+const current = Astro.url.pathname;
+---
+
+<header class="site-header">
+	<div class="wrap head-top">
+		<div class="head-icons">
+			<a class="icon-link" href="/rss.xml" aria-label="RSS feed" title="RSS feed"><Icon name="rss" size={20} /></a>
+		</div>
+		<a class="logo" href="/" aria-label={`${SITE.name}, home`}>{SITE.name}</a>
+		<div class="head-icons right">
+			<a class="icon-link" href={SITE.jobsUrl} aria-label="Find a driver job" title="Find a driver job" data-cta="jobs" data-placement="header-icon">
+				<Icon name="briefcase" size={20} />
+			</a>
+		</div>
+	</div>
+	<nav class="head-nav" aria-label="Categories">
+		<div class="wrap nav-row">
+			<ul class="cats">
+				{
+					CATEGORY_SLUGS.map((slug) => (
+						<li>
+							<a href={categoryPath(slug)} aria-current={current.startsWith(categoryPath(slug)) ? 'page' : undefined}>
+								{CATEGORIES[slug].name}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+			<div class="head-boxes">
+				<a class="head-box" href={SITE.jobsUrl} data-cta="jobs" data-placement="header-box"><Icon name="briefcase" size={16} /> Find a job</a>
+				<a class="head-box" href={SITE.driverReviewsUrl} data-cta="cdlscan" data-placement="header-reviews">CDL driver reviews</a>
+			</div>
+		</div>
+	</nav>
+</header>

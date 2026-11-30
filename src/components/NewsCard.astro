@@ -1,0 +1,32 @@
+---
+import { AUTHORS, CATEGORIES } from '../config';
+import Media from './Media.astro';
+import { newsPath, type NewsEntry } from '../lib/news';
+import { formatShortDate } from '../lib/site';
+
+// Picture on top with the label over it, text below. Used in lists, related news and on the home page.
+interface Props {
+	entry: NewsEntry;
+	level?: 2 | 3;
+	/** Hide the short description (narrow home column). */
+	compact?: boolean;
+}
+
+const { entry, level = 3, compact = false } = Astro.props;
+const d = entry.data;
+const Heading = `h${level}` as 'h2' | 'h3';
+---
+
+<article class="card">
+	<div class="card-media">
+		<Media entry={entry} />
+		<span class="label">{CATEGORIES[d.category].name}</span>
+	</div>
+	<div class="card-body">
+		<Heading><a class="stretch" href={newsPath(d.slug)}>{d.title}</a></Heading>
+		{!compact && <p class="excerpt">{d.description}</p>}
+		<p class="by">
+			by {AUTHORS[d.author].name} · <time datetime={d.publishedAt.toISOString()}>{formatShortDate(d.publishedAt)}</time>
+		</p>
+	</div>
+</article>

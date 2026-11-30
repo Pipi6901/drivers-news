@@ -1,0 +1,17 @@
+---
+import { SITE } from '../config';
+
+interface Props {
+    placement?: string;
+}
+const { placement = 'article' } = Astro.props;
+---
+
+<aside class="jobs-band" aria-label="CDLscan driver reviews">
+    <div>
+        <p class="eyebrow">CDLscan</p>
+        <h2>Explore CDL driver reviews</h2>
+        <p>Learn more about the platform before your next application.</p>
+    </div>
+    <a class="btn" href={SITE.driverReviewsUrl} data-cta="cdlscan" data-placement={placement}>Visit CDLscan</a>
+</aside>

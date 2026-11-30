@@ -1,0 +1,117 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import JobsCta from '../../components/JobsCta.astro';
+import Media from '../../components/Media.astro';
+import NewsCard from '../../components/NewsCard.astro';
+import { AUTHORS, CATEGORIES } from '../../config';
+import { authorPath, categoryPath, getPublishedNews, readingMinutes, type NewsEntry } from '../../lib/news';
+import { breadcrumbLd, newsArticleLd } from '../../lib/schema';
+import { formatDate } from '../../lib/site';
+
+export async function getStaticPaths() {
+	const news = await getPublishedNews();
+	return news.map((entry) => ({ params: { slug: entry.data.slug }, props: { entry, all: news } }));
+}
+
+interface Props {
+	entry: NewsEntry;
+	all: NewsEntry[];
+}
+
+const site = Astro.site!;
+const { entry, all } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const author = AUTHORS[d.author];
+
+// Related: same category first, then the newest of the rest. Three in total.
+const others = all.filter((item) => item.data.slug !== d.slug);
+const related = [
+	...others.filter((item) => item.data.category === d.category),
+	...others.filter((item) => item.data.category !== d.category),
+].slice(0, 3);
+
+const wasUpdated = d.updatedAt !== undefined && d.updatedAt.getTime() > d.publishedAt.getTime();
+const hostOf = (url: string) => new URL(url).hostname.replace(/^www\./, '');
+---
+
+<Base
+	title={d.title}
+	description={d.description}
+	type="article"
+	image={d.image}
+	imageAlt={d.imageAlt}
+	publishedTime={d.publishedAt}
+	modifiedTime={d.updatedAt ?? d.publishedAt}
+	section={CATEGORIES[d.category].name}
+	jsonLd={[newsArticleLd(entry, site), breadcrumbLd(entry, site)]}
+>
+	<article class="article" data-slug={d.slug} data-category={d.category}>
+		<nav class="breadcrumbs" aria-label="Breadcrumb">
+			<a href="/">Home</a> › <a href={categoryPath(d.category)}>{CATEGORIES[d.category].name}</a>
+		</nav>
+
+		<a class="chip" href={categoryPath(d.category)}>{CATEGORIES[d.category].name}</a>
+		<h1>{d.title}</h1>
+		<p class="meta">
+			By <a href={authorPath(d.author)}>{author.name}</a> ·
+			<time datetime={d.publishedAt.toISOString()}>{formatDate(d.publishedAt)}</time>
+			{
+				wasUpdated && (
+					<>
+						· Updated <time datetime={d.updatedAt!.toISOString()}>{formatDate(d.updatedAt!)}</time>
+					</>
+				)
+			}
+			· {readingMinutes(entry.body)} min read
+		</p>
+
+		<div class="article-hero">
+			<Media entry={entry} fill eager />
+		</div>
+
+		<div class="prose">
+			<Content />
+		</div>
+
+		<aside class="takeaway" aria-labelledby="takeaway-title">
+			<h2 id="takeaway-title">Before you apply</h2>
+			<p>{d.takeaway}</p>
+		</aside>
+
+		<section class="sources" aria-labelledby="sources-title">
+			<h2 id="sources-title">Sources</h2>
+			<ol>
+				{
+					d.sources.map((url) => (
+						<li>
+							<a href={url} rel="noopener">
+								{hostOf(url)}
+							</a>
+						</li>
+					))
+				}
+			</ol>
+		</section>
+	</article>
+
+	<JobsCta placement="article-bottom" />
+
+	{
+		related.length > 0 && (
+			<section class="related" aria-labelledby="related-title">
+				<div class="sec-head">
+					<h2 id="related-title">Read next</h2>
+				</div>
+				<ul class="grid three">
+					{related.map((item) => (
+						<li>
+							<NewsCard entry={item} level={3} />
+						</li>
+					))}
+				</ul>
+			</section>
+		)
+	}
+</Base>

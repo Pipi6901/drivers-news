@@ -1,0 +1,31 @@
+{
+  "name": "drivers-news",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "dev:drafts": "astro dev --mode drafts",
+    "build": "astro build",
+    "postbuild": "node scripts/clean-preview-assets.mjs",
+    "preview": "astro preview",
+    "preview:file": "node scripts/preview-file.mjs",
+    "check": "astro check",
+    "test": "node --test scripts/dedupe.test.mjs",
+    "dedupe": "node scripts/dedupe.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
+    "indexnow:dry": "node scripts/indexnow.mjs --dry-run",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.19",
+    "astro": "^7.4.13"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^26.6.6",
+    "typescript": "^6.0.3"
+  }
+}

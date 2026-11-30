@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config';
+import { contactEmail } from '../lib/site';
+
+const email = contactEmail(Astro.site);
+---
+
+<Base title="Contact" description={`How to reach the ${SITE.name} editors: story tips, corrections and general questions.`}>
+	<div class="page">
+		<h1>Contact</h1>
+		<p class="lede">Story tips, corrections and questions are welcome.</p>
+
+		<p>
+			Email: <a href={`mailto:${email}`}>{email}</a>
+		</p>
+		<p>
+			To report a mistake, include the link to the story and the correct information with its source. See the
+			<a href="/editorial-policy/">editorial policy</a> for how we handle corrections.
+		</p>
+	</div>
+</Base>
