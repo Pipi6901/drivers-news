@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '../lib/site';
 import Base from '../layouts/Base.astro';
 ---
 <Base title="About Drivers News" description="Practical guides for US truck drivers choosing their next job.">
@@ -9,6 +10,6 @@ import Base from '../layouts/Base.astro';
         <p>Our guides cover carrier research, pay, home time, new-driver training and hiring records. Worked calculations are labeled as examples. Sources are linked in the articles.</p>
         <h2>Explore driver reviews</h2>
         <p>CDLscan offers company-submitted driver reviews. <a href="https://cdlscan.com/">Explore CDLscan</a> to learn about that part of driver hiring.</p>
-        <p>You can also <a href="https://job.cdlscan.com/">browse CDL job listings</a> or <a href="/news/">read the full guide collection</a>.</p>
+        <p>You can also <a href="https://job.cdlscan.com/">browse CDL job listings</a> or <a href={sitePath("/news/")}>read the full guide collection</a>.</p>
     </div>
 </Base>

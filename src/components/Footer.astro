@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '../lib/site';
 import { CATEGORIES, CATEGORY_SLUGS, SITE } from '../config';
 import { categoryPath } from '../lib/news';
 import Icon from './Icon.astro';
@@ -11,10 +12,10 @@ const columns = [CATEGORY_SLUGS.slice(0, half), CATEGORY_SLUGS.slice(half)];
 <div class="wrap">
 	<footer class="site-footer">
 		<div class="foot-brand">
-			<a class="logo small" href="/">{SITE.name}</a>
+			<a class="logo small" href={sitePath("/")}>{SITE.name}</a>
 			<p>© {year} {SITE.name}. Practical job guides with sources linked in every article.</p>
 			<p class="foot-links">
-				<a href="/about/">About</a> · <a href="/editorial-policy/">Editorial policy</a> · <a href="/contact/">Contact</a>
+				<a href={sitePath("/about/")}>About</a> · <a href={sitePath("/editorial-policy/")}>Editorial policy</a> · <a href={sitePath("/contact/")}>Contact</a>
 			</p>
 		</div>
 		<nav class="foot-cats" aria-label="Topics">
@@ -33,7 +34,7 @@ const columns = [CATEGORY_SLUGS.slice(0, half), CATEGORY_SLUGS.slice(half)];
 		<div class="foot-follow">
 			<p>Stay in touch:</p>
 			<div class="foot-icons">
-				<a href="/rss.xml" aria-label="RSS feed" title="RSS feed"><Icon name="rss" size={18} /></a>
+				<a href={sitePath("/rss.xml")} aria-label="RSS feed" title="RSS feed"><Icon name="rss" size={18} /></a>
 				<a href={SITE.jobsUrl} aria-label="Driver jobs" title="Driver jobs" data-cta="jobs" data-placement="footer"><Icon name="briefcase" size={18} /></a>
 			</div>
 		</div>

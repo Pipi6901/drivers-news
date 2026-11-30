@@ -43,4 +43,4 @@ If the concern is opinion-based feedback, ask about the platform's applicable pr
 
 Update your own employment timeline when you discover a date error. Save correction outcomes alongside the original correspondence. A future recruiter may need the same explanation, and a concise, documented account is easier to provide when it is already organized.
 
-Read [our overview of driver hiring records](/news/what-carriers-check-before-hiring-cdl-drivers/) to identify the different sources. Understanding how employers assess your history gives you a more useful next step than guessing why an application stopped.
+Read [our overview of driver hiring records](../what-carriers-check-before-hiring-cdl-drivers/) to identify the different sources. Understanding how employers assess your history gives you a more useful next step than guessing why an application stopped.

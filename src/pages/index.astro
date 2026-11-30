@@ -10,7 +10,7 @@ import PhotoCard from '../components/PhotoCard.astro';
 import { AUTHORS, CATEGORIES, CATEGORY_SLUGS, SITE } from '../config';
 import { getPublishedNews, newsPath, type NewsEntry } from '../lib/news';
 import { organizationLd, websiteLd } from '../lib/schema';
-import { formatShortDate } from '../lib/site';
+import { formatShortDate, sitePath } from '../lib/site';
 
 const site = Astro.site!;
 const news = await getPublishedNews();
@@ -64,7 +64,7 @@ const jobTypes = [
 						<div class="widget-head">
 							<Icon name="clock" size={16} />
 							<h2 id="recent-title">Latest guides</h2>
-							<a class="btn-ghost" href="/news/">All</a>
+							<a class="btn-ghost" href={sitePath("/news/")}>All</a>
 						</div>
 						<ul class="recent-list">
 							{recent.map((entry) => (
@@ -153,7 +153,7 @@ const jobTypes = [
 
 				<div class="loadmore">
 					<span>{news.length} {news.length === 1 ? 'guide' : 'guides'}</span>
-					<a href="/news/">Load more</a>
+					<a href={sitePath("/news/")}>Load more</a>
 					<span>{CATEGORY_SLUGS.length} topics</span>
 				</div>
 			</>

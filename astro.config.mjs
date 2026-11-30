@@ -20,6 +20,7 @@ const site = preview ? 'https://example.com' : process.env.SITE_URL || 'https://
 // https://astro.build/config
 export default defineConfig({
 	site,
+	base: preview ? '/' : process.env.SITE_BASE || '/',
 	outDir: preview ? './dist-preview' : './dist',
 	trailingSlash: 'always',
 	build: { format: 'directory' },

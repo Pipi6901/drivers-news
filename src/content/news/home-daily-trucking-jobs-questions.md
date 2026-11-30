@@ -41,6 +41,6 @@ Ask how the company handles a delayed finish before the next scheduled start. Ex
 
 ## Compare pay against the schedule you can live with
 
-Bring the home-time answers into your [job-offer comparison](/news/compare-cdl-job-offers-weekly-pay/). Include expected weekly gross wages, unpaid commuting time, benefit costs and any days that routinely run longer. A smaller paycheck may still meet your needs, while a bigger one may require time you cannot offer.
+Bring the home-time answers into your [job-offer comparison](../compare-cdl-job-offers-weekly-pay/). Include expected weekly gross wages, unpaid commuting time, benefit costs and any days that routinely run longer. A smaller paycheck may still meet your needs, while a bigger one may require time you cannot offer.
 
 Being specific also helps the employer understand whether the job fits. State your availability honestly and keep written confirmations of agreed schedule requirements. A clear match gives both sides a better starting point for a lasting working relationship.

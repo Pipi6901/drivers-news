@@ -23,9 +23,12 @@ Edit articles in `src/content/news/`. Article-level buttons link to `https://cdl
 
 ## Hosting
 
-Set the build-time variable `SITE_URL` to the final site URL. Builds using the default placeholder domain are marked `noindex`.
+GitHub Pages publishes this project at https://pipi6901.github.io/drivers-news/ after Pages is enabled with GitHub Actions as its source.
+The verification workflow builds and deploys successful pushes to main.
+
+For another host, set the build-time variable `SITE_URL` to the final origin and `SITE_BASE` to the URL path prefix (`/` for a root domain). Builds using the default placeholder domain are marked `noindex`.
 DigitalOcean App Platform can use `npm ci && npm run build` and the output directory `dist`.
 The `.do/app.yaml` template points to `Pipi6901/drivers-news`; fill in the final domain before applying it.
 
-Before public launch, configure the real contact mailbox, confirm the author attribution and review the publication dates. Analytics is optional through `PUBLIC_GA_ID`.
+Before public launch, review the author attribution and publication dates. The contact page currently directs feedback to this repository's Issues. Analytics is optional through `PUBLIC_GA_ID`.
 Photo credits from the supplied design appear in the footer.

@@ -7,7 +7,7 @@ import NewsCard from '../../components/NewsCard.astro';
 import { AUTHORS, CATEGORIES } from '../../config';
 import { authorPath, categoryPath, getPublishedNews, readingMinutes, type NewsEntry } from '../../lib/news';
 import { breadcrumbLd, newsArticleLd } from '../../lib/schema';
-import { formatDate } from '../../lib/site';
+import { formatDate, sitePath } from '../../lib/site';
 
 export async function getStaticPaths() {
 	const news = await getPublishedNews();
@@ -49,7 +49,7 @@ const hostOf = (url: string) => new URL(url).hostname.replace(/^www\./, '');
 >
 	<article class="article" data-slug={d.slug} data-category={d.category}>
 		<nav class="breadcrumbs" aria-label="Breadcrumb">
-			<a href="/">Home</a> › <a href={categoryPath(d.category)}>{CATEGORIES[d.category].name}</a>
+			<a href={sitePath("/")}>Home</a> › <a href={categoryPath(d.category)}>{CATEGORIES[d.category].name}</a>
 		</nav>
 
 		<a class="chip" href={categoryPath(d.category)}>{CATEGORIES[d.category].name}</a>

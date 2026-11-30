@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '../lib/site';
 import StoryArt from './StoryArt.astro';
 import type { NewsEntry } from '../lib/news';
 
@@ -16,7 +17,7 @@ const d = entry.data;
 <div class:list={['media', fill && 'fill']}>
 	{
 		d.image ? (
-			<img src={d.image} alt={d.imageAlt ?? ''} loading={eager ? 'eager' : 'lazy'} />
+			<img src={sitePath(d.image)} alt={d.imageAlt ?? ''} loading={eager ? 'eager' : 'lazy'} />
 		) : (
 			<StoryArt category={d.category} />
 		)

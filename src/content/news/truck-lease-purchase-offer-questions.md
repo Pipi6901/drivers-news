@@ -41,6 +41,6 @@ A phrase such as walk-away needs a written explanation of the amounts that could
 
 ## Compare the offer with your actual goal
 
-If your immediate goal is stable household income, prepare a separate company-driver budget using [weekly wages and benefits](/news/compare-cdl-job-offers-weekly-pay/). If you want ownership, evaluate whether this agreement supports that goal through its documented costs and ownership terms.
+If your immediate goal is stable household income, prepare a separate company-driver budget using [weekly wages and benefits](../compare-cdl-job-offers-weekly-pay/). If you want ownership, evaluate whether this agreement supports that goal through its documented costs and ownership terms.
 
 Speak with people who completed the same program and people who left it. Ask about their circumstances and supporting records. Keep your own settlements and communications organized throughout any future arrangement. Your business decision and your professional history will both benefit from accurate documentation.

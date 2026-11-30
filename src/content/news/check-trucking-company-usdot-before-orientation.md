@@ -43,4 +43,4 @@ The FTC warns that job scammers may impersonate recognizable employers and seek 
 
 Confirm the orientation address, arrival contact, lodging and transportation arrangements. Ask which screening conditions remain and how you would return home if hiring does not proceed. Keep enough personal access to funds and documents to handle a changed plan.
 
-Combine this check with [driver feedback about the carrier](/news/read-trucking-company-reviews-before-you-apply/) and the written offer. Each source helps answer a different part of the job decision. Employers will be checking your history too, so have your own [application records](/news/what-carriers-check-before-hiring-cdl-drivers/) ready for review.
+Combine this check with [driver feedback about the carrier](../read-trucking-company-reviews-before-you-apply/) and the written offer. Each source helps answer a different part of the job decision. Employers will be checking your history too, so have your own [application records](../what-carriers-check-before-hiring-cdl-drivers/) ready for review.
