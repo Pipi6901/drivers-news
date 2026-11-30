@@ -1,0 +1,21 @@
+---
+import { CATEGORIES } from '../config';
+import Media from './Media.astro';
+import StoryMeta from './StoryMeta.astro';
+import { newsPath, type NewsEntry } from '../lib/news';
+
+// Big card: the picture fills it, the label sits top left, the text at the bottom.
+interface Props {
+	entry: NewsEntry;
+}
+const { entry } = Astro.props;
+const d = entry.data;
+---
+
+<article class="card-photo">
+	<Media entry={entry} fill />
+	<span class="label">{CATEGORIES[d.category].name}</span>
+	<h3><a class="stretch" href={newsPath(d.slug)}>{d.title}</a></h3>
+	<p class="excerpt">{d.description}</p>
+	<StoryMeta entry={entry} />
+</article>

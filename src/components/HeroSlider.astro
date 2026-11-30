@@ -1,0 +1,45 @@
+---
+import { CATEGORIES } from '../config';
+import Icon from './Icon.astro';
+import Media from './Media.astro';
+import StoryMeta from './StoryMeta.astro';
+import { newsPath, type NewsEntry } from '../lib/news';
+
+// The big slider at the top: one story per slide, swipe on a phone, arrows with a mouse.
+interface Props {
+	entries: NewsEntry[];
+}
+const { entries } = Astro.props;
+---
+
+<section class="hero" aria-roledescription="carousel" aria-label="Top stories" data-scroller-root>
+	<div class="scroller" data-scroller tabindex="0">
+		{
+			entries.map((entry, index) => (
+				<article class="slide" aria-roledescription="slide" aria-label={`${index + 1} of ${entries.length}`}>
+					<Media entry={entry} fill eager={index === 0} />
+					<span class="label">{CATEGORIES[entry.data.category].name}</span>
+					<h2>
+						<a class="stretch" href={newsPath(entry.data.slug)}>
+							{entry.data.title}
+						</a>
+					</h2>
+					<p class="sub">{entry.data.description}</p>
+					<StoryMeta entry={entry} pill />
+				</article>
+			))
+		}
+	</div>
+	{
+		entries.length > 1 && (
+			<>
+				<button class="arrow prev" type="button" data-scroll="prev" aria-label="Previous story">
+					<Icon name="chevron-left" size={18} />
+				</button>
+				<button class="arrow next" type="button" data-scroll="next" aria-label="Next story">
+					<Icon name="chevron-right" size={18} />
+				</button>
+			</>
+		)
+	}
+</section>

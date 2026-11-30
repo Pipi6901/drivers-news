@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+import NewsCard from '../../components/NewsCard.astro';
+import CoverMedia from '../../components/CoverMedia.astro';
+import { CATEGORIES, CATEGORY_SLUGS, type CategorySlug } from '../../config';
+import { getPublishedNews, type NewsEntry } from '../../lib/news';
+
+export async function getStaticPaths() {
+	const news = await getPublishedNews();
+	return CATEGORY_SLUGS.map((slug) => ({
+		params: { category: slug },
+		props: { slug, posts: news.filter((entry) => entry.data.category === slug) },
+	}));
+}
+
+interface Props {
+	slug: CategorySlug;
+	posts: NewsEntry[];
+}
+
+const { slug, posts } = Astro.props;
+const info = CATEGORIES[slug];
+---
+
+<!-- An empty category exists (the menu links to it) but stays out of search until it has a story. -->
+<Base title={info.name} description={info.description} noindex={posts.length === 0}>
+	<header class="cat-hero">
+		<CoverMedia category={slug} image={posts.find((entry) => entry.data.image)?.data.image} />
+		<div class="cat-hero-body">
+			<span class="chip">Topic</span>
+			<h1>{info.name}</h1>
+			<p>{info.description}</p>
+		</div>
+	</header>
+
+	<div class="listing">
+		{
+			posts.length === 0 ? (
+				<p class="empty">No stories in this topic yet.</p>
+			) : (
+				<ul class="grid three">
+					{posts.map((entry) => (
+						<li>
+							<NewsCard entry={entry} level={2} />
+						</li>
+					))}
+				</ul>
+			)
+		}
+	</div>
+</Base>

@@ -1,0 +1,78 @@
+---
+import { isPlaceholderSite } from '../lib/site';
+
+// Google Analytics 4. OFF until PUBLIC_GA_ID is set (build-time variable) and the site has a real domain.
+// Events and their parameters are described in docs/ga4-events.md.
+const id = import.meta.env.PUBLIC_GA_ID as string | undefined;
+const enabled = Boolean(id) && /^G-[A-Z0-9]+$/.test(id ?? '') && !isPlaceholderSite(Astro.site);
+---
+
+{
+	enabled && (
+		<>
+			<script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${id}`}></script>
+			<script is:inline define:vars={{ id }}>
+				(function () {
+					// Respect "Do Not Track" and "Global Privacy Control": no analytics for these visitors.
+					if (navigator.doNotTrack === '1' || navigator.globalPrivacyControl) return;
+					window.dataLayer = window.dataLayer || [];
+					function gtag() {
+						dataLayer.push(arguments);
+					}
+					window.gtag = gtag;
+					gtag('js', new Date());
+					gtag('config', id, { allow_google_signals: false, allow_ad_personalization_signals: false });
+
+					var PLACES = [
+						['.hero', 'slider'], ['.recent', 'recent_news'], ['.widget.dark', 'editors_picks'], ['.strip', 'strip'],
+						['.row3', 'mosaic'], ['.related', 'related'], ['.listing', 'listing'], ['.site-footer', 'footer'], ['.site-header', 'header']
+					];
+					function place(el) {
+						for (var i = 0; i < PLACES.length; i++) if (el.closest(PLACES[i][0])) return PLACES[i][1];
+						return 'other';
+					}
+
+					document.addEventListener('click', function (event) {
+						var el = event.target.closest('a, button');
+						if (!el) return;
+						if (el.hasAttribute('data-cta')) {
+							gtag('event', 'job_cta_click', { placement: el.getAttribute('data-placement') || place(el), page_path: location.pathname });
+							return;
+						}
+						if (el.hasAttribute('data-scroll')) {
+							gtag('event', 'carousel_arrow', { carousel: place(el), direction: el.getAttribute('data-scroll') });
+							return;
+						}
+						if (el.tagName !== 'A') return;
+						if (el.closest('.sources')) {
+							gtag('event', 'source_click', { link_domain: el.hostname, page_path: location.pathname });
+							return;
+						}
+						if (el.hostname === location.hostname && el.href.indexOf('/news/') > -1) {
+							gtag('event', 'story_click', { placement: place(el), story_path: el.pathname });
+						}
+					});
+
+					// "Read the article": the reader reached the end of the text (the takeaway block).
+					var article = document.querySelector('.article');
+					var end = article && article.querySelector('.takeaway');
+					if (end && 'IntersectionObserver' in window) {
+						var sent = false;
+						var observer = new IntersectionObserver(
+							function (entries) {
+								entries.forEach(function (entry) {
+									if (!entry.isIntersecting || sent) return;
+									sent = true;
+									gtag('event', 'article_read', { story_slug: article.getAttribute('data-slug'), category: article.getAttribute('data-category') });
+									observer.disconnect();
+								});
+							},
+							{ threshold: 0.6 }
+						);
+						observer.observe(end);
+					}
+				})();
+			</script>
+		</>
+	)
+}

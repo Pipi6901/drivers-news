@@ -1,0 +1,18 @@
+---
+import { AUTHORS } from '../config';
+import Media from './Media.astro';
+import { newsPath, type NewsEntry } from '../lib/news';
+
+// Bright accent card: a picture and a centered headline.
+interface Props {
+	entry: NewsEntry;
+}
+const { entry } = Astro.props;
+const d = entry.data;
+---
+
+<article class="card-orange">
+	<Media entry={entry} />
+	<h3><a class="stretch" href={newsPath(d.slug)}>{d.title}</a></h3>
+	<p class="by">by {AUTHORS[d.author].name}</p>
+</article>

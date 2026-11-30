@@ -1,0 +1,24 @@
+---
+import StoryArt from './StoryArt.astro';
+import type { NewsEntry } from '../lib/news';
+
+// The story's own picture when it has one, otherwise the drawn illustration for its category.
+interface Props {
+	entry: NewsEntry;
+	/** Cover the whole parent (overlay tiles) instead of being its own box. */
+	fill?: boolean;
+	eager?: boolean;
+}
+const { entry, fill = false, eager = false } = Astro.props;
+const d = entry.data;
+---
+
+<div class:list={['media', fill && 'fill']}>
+	{
+		d.image ? (
+			<img src={d.image} alt={d.imageAlt ?? ''} loading={eager ? 'eager' : 'lazy'} />
+		) : (
+			<StoryArt category={d.category} />
+		)
+	}
+</div>

@@ -1,0 +1,43 @@
+---
+import { CATEGORIES, CATEGORY_SLUGS, SITE } from '../config';
+import { categoryPath } from '../lib/news';
+import Icon from './Icon.astro';
+
+const year = new Date().getUTCFullYear();
+const half = Math.ceil(CATEGORY_SLUGS.length / 2);
+const columns = [CATEGORY_SLUGS.slice(0, half), CATEGORY_SLUGS.slice(half)];
+---
+
+<div class="wrap">
+	<footer class="site-footer">
+		<div class="foot-brand">
+			<a class="logo small" href="/">{SITE.name}</a>
+			<p>© {year} {SITE.name}. Practical job guides with sources linked in every article.</p>
+			<p class="foot-links">
+				<a href="/about/">About</a> · <a href="/editorial-policy/">Editorial policy</a> · <a href="/contact/">Contact</a>
+			</p>
+		</div>
+		<nav class="foot-cats" aria-label="Topics">
+			{
+				columns.map((column) => (
+					<ul>
+						{column.map((slug) => (
+							<li>
+								<a href={categoryPath(slug)}>{CATEGORIES[slug].name}</a>
+							</li>
+						))}
+					</ul>
+				))
+			}
+		</nav>
+		<div class="foot-follow">
+			<p>Stay in touch:</p>
+			<div class="foot-icons">
+				<a href="/rss.xml" aria-label="RSS feed" title="RSS feed"><Icon name="rss" size={18} /></a>
+				<a href={SITE.jobsUrl} aria-label="Driver jobs" title="Driver jobs" data-cta="jobs" data-placement="footer"><Icon name="briefcase" size={18} /></a>
+			</div>
+		</div>
+	</footer>
+</div>
+
+<div class="wrap"><details class="photo-credits"><summary>Photo credits</summary><ul><li><a href="https://commons.wikimedia.org/wiki/File:FEMA_-_38565_-_Trucks_lined_up_at_a_FEMA_staging_area_in_Houston,_TX.jpg">FEMA - 38565 - Trucks lined up at a FEMA staging area in Houston, TX</a> — Leif Skoogfors · Public domain</li><li><a href="https://commons.wikimedia.org/wiki/File:Freightliner_Cascadia_Ryder_tractor_cab_interior.jpg">Freightliner Cascadia Ryder tractor cab interior</a> — MobiusDaXter · CC BY-SA 3.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Semi_Truck.jpg">Semi Truck</a> — KOMUnews · CC BY 2.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Ryder_Freightliner_Cascadia_day_cab_tractors.jpg">Ryder Freightliner Cascadia day cab tractors</a> — MobiusDaXter · CC BY-SA 3.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Peterbilt_(9451414052).jpg">Peterbilt (9451414052)</a> — Solar Guard Exclusive Truck Parts · CC BY 2.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Shell_Tanker_Truck_at_a_Fuel_Station_in_Capiov%C3%AD,_Argentina.jpg">Shell Tanker Truck at a Fuel Station in Capioví, Argentina</a> — Horacio Cambeiro · CC BY-SA 3.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Caltex_Truck_Stop_Penong,_2017_(01).jpg">Caltex Truck Stop Penong, 2017 (01)</a> — Bahnfrend · CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Typical_Weekend_Traffic_on_IH_35_Downtown_Austin_2019.jpg">Typical Weekend Traffic on IH 35 Downtown Austin 2019</a> — Larry D. Moore · CC BY 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Highway_5_(23907406419).jpg">Highway 5 (23907406419)</a> — Carlos ZGZ from Paris, France · CC0</li></ul></details></div>

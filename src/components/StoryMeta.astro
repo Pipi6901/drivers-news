@@ -1,0 +1,20 @@
+---
+import { AUTHORS } from '../config';
+import { readingMinutes, type NewsEntry } from '../lib/news';
+import { formatShortDate } from '../lib/site';
+import Icon from './Icon.astro';
+
+// Reading time, date and author with small icons.
+interface Props {
+	entry: NewsEntry;
+	pill?: boolean;
+}
+const { entry, pill = false } = Astro.props;
+const d = entry.data;
+---
+
+<p class:list={['story-meta', pill && 'pill']}>
+	<span><Icon name="clock" size={13} /> {readingMinutes(entry.body)} min read</span>
+	<span><Icon name="calendar" size={13} /> <time datetime={d.publishedAt.toISOString()}>{formatShortDate(d.publishedAt)}</time></span>
+	<span><Icon name="user" size={13} /> {AUTHORS[d.author].name}</span>
+</p>

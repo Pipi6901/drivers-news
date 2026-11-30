@@ -1,0 +1,16 @@
+---
+import StoryArt from './StoryArt.astro';
+import type { CategorySlug } from '../config';
+
+// Picture for a topic tile or a topic page header: a photo from the newest story of that topic
+// when there is one, otherwise the drawn scene for the topic.
+interface Props {
+	category: CategorySlug;
+	image?: string;
+}
+const { category, image } = Astro.props;
+---
+
+<div class="media fill">
+	{image ? <img src={image} alt="" loading="lazy" /> : <StoryArt category={category} />}
+</div>
