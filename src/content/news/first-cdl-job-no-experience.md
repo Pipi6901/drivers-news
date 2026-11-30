@@ -43,4 +43,4 @@ Budget for the period before regular wages begin. Confirm travel, lodging, meals
 
 Keep accurate employment dates, training completion documents and copies of incident-related paperwork you are entitled to retain. Report problems through the right channel and save the resolution. Professional communication, honest applications and careful documentation are habits you can carry to the next employer.
 
-When comparing programs, read [reviews from drivers with a similar starting point](/news/read-trucking-company-reviews-before-you-apply/). A veteran's experience on a specialized account may tell you little about a graduate training truck. Bring the remaining questions to recruiting before agreeing to travel.
+When comparing programs, read [reviews from drivers with a similar starting point](../read-trucking-company-reviews-before-you-apply/). A veteran's experience on a specialized account may tell you little about a graduate training truck. Bring the remaining questions to recruiting before agreeing to travel.

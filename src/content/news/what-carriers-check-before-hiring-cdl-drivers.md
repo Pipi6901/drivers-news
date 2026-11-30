@@ -43,4 +43,4 @@ A disagreement is easier to discuss when you can identify the event and produce 
 
 CDLscan presents reviews of drivers submitted by companies. That is another part of the professional-reputation conversation. Its website describes the product and how company feedback is used. [See how CDLscan works](https://cdlscan.com/)
 
-Before applying, put your timeline and available records in one secure folder. Share documents through the employer's verified process. If a hiring decision raises questions, ask which information was used so you can address the appropriate source. Our guide to [a disputed hiring report](/news/cdl-job-rejected-background-report/) covers that next conversation.
+Before applying, put your timeline and available records in one secure folder. Share documents through the employer's verified process. If a hiring decision raises questions, ask which information was used so you can address the appropriate source. Our guide to [a disputed hiring report](../cdl-job-rejected-background-report/) covers that next conversation.

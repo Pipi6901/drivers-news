@@ -1,3 +1,4 @@
+import { sitePath } from './site';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { CATEGORY_SLUGS, type AuthorSlug, type CategorySlug } from '../config';
 
@@ -52,9 +53,9 @@ export async function getPublishedNews(): Promise<NewsEntry[]> {
 	return visible.sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime());
 }
 
-export const newsPath = (slug: string): string => `/news/${slug}/`;
-export const categoryPath = (slug: CategorySlug): string => `/category/${slug}/`;
-export const authorPath = (slug: AuthorSlug): string => `/author/${slug}/`;
+export const newsPath = (slug: string): string => sitePath(`/news/${slug}/`);
+export const categoryPath = (slug: CategorySlug): string => sitePath(`/category/${slug}/`);
+export const authorPath = (slug: AuthorSlug): string => sitePath(`/author/${slug}/`);
 
 export function countByCategory(news: NewsEntry[]): Record<CategorySlug, number> {
 	const counts = Object.fromEntries(CATEGORY_SLUGS.map((slug) => [slug, 0])) as Record<CategorySlug, number>;

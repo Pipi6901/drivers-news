@@ -1,50 +1,23 @@
 ---
 import Base from '../layouts/Base.astro';
 import { SITE } from '../config';
-import { contactEmail } from '../lib/site';
-
-const email = contactEmail(Astro.site);
 ---
 
-<Base
-	title="Editorial policy"
-	description={`How ${SITE.name} chooses stories, checks facts, uses sources and AI tools, and fixes mistakes.`}
->
+<Base title="Editorial policy" description="Sources, worked examples, AI-assisted writing and corrections at Drivers News.">
 	<div class="page">
 		<h1>Editorial policy</h1>
-		<p class="lede">How we choose stories, check them and correct them.</p>
-
-		<h2>How we choose stories</h2>
-		<p>
-			Every topic gets one question first: would a US truck driver want to read this? If the answer is no, we
-			skip it, even when the story is loud. We run a small number of stories a day instead of everything we find.
-		</p>
-
-		<h2>Sources</h2>
-		<ul>
-			<li>A story needs a confirmed fact from the original source. No confirmed source, no story.</li>
-			<li>On rules that decide who may drive, we rely on official sources such as government agencies.</li>
-			<li>Every story lists its sources at the bottom, and we link to them.</li>
-			<li>We write our own summary. We do not copy other people’s text.</li>
-			<li>We do not publish advertising or press releases as news.</li>
-		</ul>
-
-		<h2>How we use AI</h2>
-		<p>
-			We use AI tools to help find news and to draft summaries. Every story is checked against its original
-			source and read by an editor before it is published. A person decides what gets published.
-		</p>
-
+		<p class="lede">How these driver job guides are prepared and maintained.</p>
+		<h2>Who we write for</h2>
+		<p>Our guides help US truck drivers compare jobs, research carriers and understand the hiring process.</p>
+		<h2>Sources and examples</h2>
+		<p>Articles link to their sources. Regulatory information is checked against official sources. Pay calculations are labeled as hypothetical examples, and job-specific terms should be confirmed with the employer.</p>
+		<h2>AI-assisted writing</h2>
+		<p>AI tools assist with research, drafting and editing. Readers can use the linked sources to check the factual basis of each guide.</p>
 		<h2>Dates and updates</h2>
-		<p>
-			Each story shows the date it was published. We show an “Updated” date only when we make a significant
-			change to the story.
-		</p>
-
+		<p>Each guide displays its publication date. Substantial revisions receive an updated date.</p>
 		<h2>Corrections</h2>
-		<p>
-			If you find a mistake, write to <a href={`mailto:${email}`}>{email}</a>. We correct confirmed errors
-			quickly and mark the update date.
-		</p>
+		<p><a href={SITE.contactUrl}>Send a correction through GitHub</a>, including the article URL and a supporting source.</p>
+		<h2>CDLscan links</h2>
+		<p>This site supports the CDLscan project. Articles link to its driver-review platform, and job shortcuts lead to its job listings.</p>
 	</div>
 </Base>

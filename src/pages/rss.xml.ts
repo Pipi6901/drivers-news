@@ -1,3 +1,4 @@
+import { abs } from '../lib/site';
 import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
 import { CATEGORIES, SITE } from '../config';
@@ -8,7 +9,7 @@ export async function GET(context: APIContext) {
 	return rss({
 		title: SITE.name,
 		description: SITE.description,
-		site: context.site!,
+		site: abs('/', context.site),
 		items: news.slice(0, 50).map((entry) => ({
 			title: entry.data.title,
 			description: entry.data.description,

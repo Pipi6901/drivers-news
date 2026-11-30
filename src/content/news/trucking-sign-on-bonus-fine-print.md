@@ -37,7 +37,7 @@ The enforceability of a repayment or deduction can depend on the agreement and a
 
 Prepare a budget with no bonus at all, then add only the installments for which you meet the stated conditions. Compare the carrier's regular mileage or hourly pay, freight consistency, benefits and home time against the other offer on your list. A one-time payment does not answer whether the account works for your household.
 
-Ask payroll how the payment will appear on the statement. Distinguish the gross advertised amount from the money received after withholding and deductions. For a broader comparison, use our guide to [weekly CDL job pay](/news/compare-cdl-job-offers-weekly-pay/).
+Ask payroll how the payment will appear on the statement. Distinguish the gross advertised amount from the money received after withholding and deductions. For a broader comparison, use our guide to [weekly CDL job pay](../compare-cdl-job-offers-weekly-pay/).
 
 ## Verify who is offering the bonus
 

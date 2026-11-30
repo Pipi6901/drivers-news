@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '../lib/site';
 import { CATEGORIES, CATEGORY_SLUGS, SITE } from '../config';
 import { categoryPath } from '../lib/news';
 import Icon from './Icon.astro';
@@ -9,9 +10,9 @@ const current = Astro.url.pathname;
 <header class="site-header">
 	<div class="wrap head-top">
 		<div class="head-icons">
-			<a class="icon-link" href="/rss.xml" aria-label="RSS feed" title="RSS feed"><Icon name="rss" size={20} /></a>
+			<a class="icon-link" href={sitePath("/rss.xml")} aria-label="RSS feed" title="RSS feed"><Icon name="rss" size={20} /></a>
 		</div>
-		<a class="logo" href="/" aria-label={`${SITE.name}, home`}>{SITE.name}</a>
+		<a class="logo" href={sitePath("/")} aria-label={`${SITE.name}, home`}>{SITE.name}</a>
 		<div class="head-icons right">
 			<a class="icon-link" href={SITE.jobsUrl} aria-label="Find a driver job" title="Find a driver job" data-cta="jobs" data-placement="header-icon">
 				<Icon name="briefcase" size={20} />

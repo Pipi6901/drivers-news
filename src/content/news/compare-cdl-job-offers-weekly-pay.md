@@ -43,6 +43,6 @@ Also record days away, expected on-duty time and the commute to the terminal. A 
 
 Run a second version with fewer miles, a shop day or a delayed load. Ask which pay protections would actually apply. If a minimum weekly amount is advertised, request the eligibility rules, exclusions and written policy. Being available for work and satisfying every condition can be different things.
 
-Keep the completed comparison with the offer. It gives you something specific to revisit if the first few settlements differ from what was discussed. Use the same approach when reviewing a [sign-on bonus](/news/trucking-sign-on-bonus-fine-print/) or comparing [home-daily schedules](/news/home-daily-trucking-jobs-questions/).
+Keep the completed comparison with the offer. It gives you something specific to revisit if the first few settlements differ from what was discussed. Use the same approach when reviewing a [sign-on bonus](../trucking-sign-on-bonus-fine-print/) or comparing [home-daily schedules](../home-daily-trucking-jobs-questions/).
 
 A job search also involves your work history. Have your employment dates and supporting records ready so the hiring conversation can move from an advertised rate to a fully reviewed offer.

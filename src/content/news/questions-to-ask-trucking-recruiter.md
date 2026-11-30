@@ -46,7 +46,7 @@ For safety, ask how the company responds when a driver reports a defect, fatigue
 
 Prepare a concise timeline and ask how to supply supporting records for a gap, short job or disputed entry. Get the safety department's verified contact when the question needs its review. Keep your explanation factual and consistent with the documents you submit.
 
-For more preparation, read [what carriers review during hiring](/news/what-carriers-check-before-hiring-cdl-drivers/). Thinking about your professional reputation before applying makes it easier to answer a concern directly.
+For more preparation, read [what carriers review during hiring](../what-carriers-check-before-hiring-cdl-drivers/). Thinking about your professional reputation before applying makes it easier to answer a concern directly.
 
 ## Send a short follow-up before booking travel
 

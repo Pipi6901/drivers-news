@@ -43,4 +43,4 @@ Save the job advertisement and written answers. If the offer says something diff
 
 Drivers research employers, and employers research drivers. CDLscan presents company-submitted driver reviews. Understanding that side of the hiring conversation can help you prepare accurate dates, records and explanations for your next application. [Explore CDLscan](https://cdlscan.com/)
 
-Before calling another recruiter, use the [recruiter question checklist](/news/questions-to-ask-trucking-recruiter/) to turn your research into clear answers about the job.
+Before calling another recruiter, use the [recruiter question checklist](../questions-to-ask-trucking-recruiter/) to turn your research into clear answers about the job.

@@ -12,6 +12,7 @@ export const SITE = {
 	// TODO(manager): final link format and UTM tags for job.cdlscan.com. Plain link for now.
 	jobsUrl: 'https://job.cdlscan.com/',
 	driverReviewsUrl: 'https://cdlscan.com/',
+	contactUrl: 'https://github.com/Pipi6901/drivers-news/issues/new',
 } as const;
 
 export const CATEGORY_SLUGS = [
@@ -72,8 +73,8 @@ export const AUTHORS: Record<
 	{ name: string; type: 'Person' | 'Organization'; bio: string }
 > = {
 	'editorial-team': {
-		name: 'Editorial Team',
+		name: 'Drivers News',
 		type: 'Organization',
-		bio: 'The editorial team picks the stories, checks every fact against the original source and edits each article before it is published.',
+		bio: 'Practical guides for US CDL drivers, with worked examples and links to original sources.',
 	},
 };

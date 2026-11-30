@@ -8,14 +8,17 @@ export function isPlaceholderSite(site: URL | undefined): boolean {
 	return /(^|\.)example\.(com|org|net)$/i.test(site.hostname) || site.hostname === 'localhost';
 }
 
-/** Absolute URL on this site. */
-export function abs(path: string, site: URL | undefined): string {
-	return new URL(path, site ?? FALLBACK_SITE).href;
+/** Prefix a local URL with the deployment base, preserving already-prefixed paths. */
+export function sitePath(path: string): string {
+	const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+	if (!path.startsWith('/') || path.startsWith('//') || !base) return path;
+	if (path === base || path.startsWith(base + '/')) return path;
+	return base + path;
 }
 
-// TODO(manager): the real mailbox. For now it is derived from the domain.
-export function contactEmail(site: URL | undefined): string {
-	return `editor@${(site ?? FALLBACK_SITE).hostname}`;
+/** Absolute URL on this site. */
+export function abs(path: string, site: URL | undefined): string {
+	return new URL(sitePath(path), site ?? FALLBACK_SITE).href;
 }
 
 export function escapeXml(value: string): string {
