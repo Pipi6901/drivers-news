@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '../lib/site';
 import StoryArt from './StoryArt.astro';
 import type { CategorySlug } from '../config';
 
@@ -12,5 +13,5 @@ const { category, image } = Astro.props;
 ---
 
 <div class="media fill">
-	{image ? <img src={image} alt="" loading="lazy" /> : <StoryArt category={category} />}
+	{image ? <img src={sitePath(image)} alt="" loading="lazy" /> : <StoryArt category={category} />}
 </div>
