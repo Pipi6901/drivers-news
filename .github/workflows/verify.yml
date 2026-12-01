@@ -43,6 +43,14 @@ jobs:
           assert.equal(pages.length, 10, 'Expected ten article pages');
           const categories = readdirSync('dist/category', { withFileTypes: true })
             .filter((entry) => entry.isDirectory());
+          const pngSizes = [['favicon-32.png', 32], ['apple-touch-icon.png', 180]];
+          for (const [name, size] of pngSizes) {
+            const bytes = readFileSync(join('dist', name));
+            assert.equal(bytes.readUInt32BE(16), size, name);
+            assert.equal(bytes.readUInt32BE(20), size, name);
+          }
+          const ico = readFileSync('dist/favicon.ico');
+          assert.equal(ico.readUInt16LE(2), 1, 'Expected an ICO file');
           const documents = [
             ['index.html', base + '/'],
             ...categories.map((category) => ['category/' + category.name + '/index.html', base + '/category/' + category.name + '/']),
@@ -51,6 +59,9 @@ jobs:
           for (const [file, route] of documents) {
             const html = readFileSync(join('dist', file), 'utf8');
             assert.ok(html.includes('https://cdlscan.com/'), file);
+            assert.ok(html.includes('rel="apple-touch-icon"'), file);
+            assert.ok(html.includes(base + '/favicon-32.png'), file);
+            assert.ok(html.includes(base + '/favicon.ico?v=2'), file);
             assert.ok(!html.includes('#/news/'), file);
             assert.ok(!html.includes('SAMPLE:'), file);
             if (!file.startsWith('category/')) assert.ok(!html.includes('noindex'), file);
