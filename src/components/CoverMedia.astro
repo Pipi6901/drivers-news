@@ -1,17 +1,23 @@
 ---
 import { sitePath } from '../lib/site';
-import StoryArt from './StoryArt.astro';
+import { TOPIC_COVERS } from '../lib/topic-covers';
 import type { CategorySlug } from '../config';
 
-// Picture for a topic tile or a topic page header: a photo from the newest story of that topic
-// when there is one, otherwise the drawn scene for the topic.
 interface Props {
-	category: CategorySlug;
-	image?: string;
+  category: CategorySlug;
 }
-const { category, image } = Astro.props;
+const { category } = Astro.props;
+const cover = TOPIC_COVERS[category];
 ---
 
 <div class="media fill">
-	{image ? <img src={sitePath(image)} alt="" loading="lazy" /> : <StoryArt category={category} />}
+  <img
+    src={sitePath(cover.src)}
+    width={cover.width}
+    height={cover.height}
+    alt=""
+    loading="eager"
+    decoding="async"
+    style={`object-position: ${cover.position};`}
+  />
 </div>
