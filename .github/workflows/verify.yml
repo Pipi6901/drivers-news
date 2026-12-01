@@ -30,7 +30,7 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm run build
-      - name: Verify article pages and deployed links
+      - name: Verify pages, topic covers and deployed links
         run: |
           node --input-type=module <<'NODE'
           import assert from 'node:assert/strict';
@@ -41,8 +41,11 @@ jobs:
           const pages = readdirSync('dist/news', { withFileTypes: true })
             .filter((entry) => entry.isDirectory());
           assert.equal(pages.length, 10, 'Expected ten article pages');
+          const categories = readdirSync('dist/category', { withFileTypes: true })
+            .filter((entry) => entry.isDirectory());
           const documents = [
             ['index.html', base + '/'],
+            ...categories.map((category) => ['category/' + category.name + '/index.html', base + '/category/' + category.name + '/']),
             ...pages.map((page) => ['news/' + page.name + '/index.html', base + '/news/' + page.name + '/']),
           ];
           for (const [file, route] of documents) {
@@ -50,7 +53,7 @@ jobs:
             assert.ok(html.includes('https://cdlscan.com/'), file);
             assert.ok(!html.includes('#/news/'), file);
             assert.ok(!html.includes('SAMPLE:'), file);
-            assert.ok(!html.includes('noindex'), file);
+            if (!file.startsWith('category/')) assert.ok(!html.includes('noindex'), file);
             const canonical = /<link\s+rel="canonical"\s+href="([^"]+)"/.exec(html);
             assert.equal(canonical?.[1], origin + route, file);
             for (const match of html.matchAll(/(?:href|src)="([^"#][^"]*)"/g)) {
@@ -64,7 +67,7 @@ jobs:
           }
           const sitemap = readFileSync('dist/sitemap.xml', 'utf8');
           assert.ok(sitemap.includes(origin + base + '/news/'));
-          console.log('Verified homepage, ten articles, canonical URLs, local links and assets.');
+          console.log('Verified homepage, all category covers, ten articles, canonical URLs, local links and assets.');
           NODE
       - uses: actions/upload-pages-artifact@v5
         with:
