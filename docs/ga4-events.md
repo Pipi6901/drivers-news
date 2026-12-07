@@ -3,7 +3,7 @@
 Updated December 7, 2026. Account: CDL Editorial Sites (418903660).
 
 - Drivers News: property 567745295, stream 16498346748, measurement ID G-2H7GY13M2K.
-- CDL Career Desk: property 567712704, stream 16498321605, measurement ID G-DFHF29R96D. Its current stream address is the working GitHub Pages site.
+- CDL Career Desk: property 567712704, stream 16498321605, measurement ID G-DFHF29R96D. Its stream address is https://cdlcareerdesk.com.
 
 The public measurement IDs are passed from Base.astro. PUBLIC_GA_ID can override them at build time; no Vercel environment-variable edit is needed.
 
