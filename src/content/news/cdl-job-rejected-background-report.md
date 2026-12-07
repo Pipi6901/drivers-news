@@ -1,11 +1,12 @@
 ---
-title: "Turned Down for a CDL Job? Find Out Which Record Raised the Question"
-description: "A calm request for the information behind a hiring concern is more useful than guessing what a former employer said."
+title: "Trucking Background Check Problems: What to Ask After a Job Rejection"
+description: "Ask which record raised a hiring concern, request the relevant information and organize a factual response after a trucking background check problem."
 slug: "cdl-job-rejected-background-report"
 category: "pay-jobs"
 author: "editorial-team"
 kind: "guide"
 publishedAt: "2026-11-30T09:00:00Z"
+updatedAt: "2026-12-07T18:04:51Z"
 sources: ["https://consumer.ftc.gov/articles/employer-background-checks-and-your-rights", "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-391/subpart-C/section-391.23"]
 takeaway: "Ask what information affected the decision. Use the correction process that applies to that source, keep written records and check any time limits promptly."
 image: "/images/rule-change.jpg"

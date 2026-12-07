@@ -1,11 +1,12 @@
 ---
-title: "What a Carrier Can Learn About You Before the Interview"
-description: "MVR, PSP, Clearinghouse and work-history information answer different questions. Get familiar with your own records before applying."
+title: "What Do Trucking Companies Check Before Hiring CDL Drivers?"
+description: "Understand how MVR, PSP, Clearinghouse and employment-history information differ, and prepare your own records before applying for a CDL driving job."
 slug: "what-carriers-check-before-hiring-cdl-drivers"
 category: "cdl-rules-fmcsa"
 author: "editorial-team"
 kind: "guide"
 publishedAt: "2026-11-30T09:00:00Z"
+updatedAt: "2026-12-07T18:04:51Z"
 sources: ["https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-391/subpart-C/section-391.23", "https://www.psp.fmcsa.dot.gov/FAQ", "https://www.fmcsa.dot.gov/regulations/drug-alcohol-testing/are-cdl-drivers-required-register-clearinghouse", "https://cdlscan.com/"]
 takeaway: "Identify the report behind a hiring concern, check your own information through the appropriate source and prepare a documented explanation for any discrepancy."
 image: "/images/story-structure.jpg"

@@ -1,11 +1,12 @@
 ---
-title: "Your Assigned Truck: What to Check Before the First Load"
-description: "Check the truck, defect records and repair contacts before your first trip with a new carrier. Ask how breakdowns, replacement equipment and waiting pay work."
+title: "Assigned Truck Checklist: Equipment, Defect Reports and Breakdown Pay"
+description: "Check the assigned tractor and trailer, defect records, repair contacts and breakdown-pay policy before accepting your first load with a new carrier."
 slug: "check-assigned-truck-maintenance-support"
 category: "trucks-equipment"
 author: "editorial-team"
 kind: "guide"
 publishedAt: "2026-12-07T15:00:00+03:00"
+updatedAt: "2026-12-07T18:04:51Z"
 sources: ["https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-396/section-396.13", "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-392/subpart-A/section-392.7"]
 takeaway: "Inspect the actual tractor and trailer, understand unresolved defects and save the repair contacts before accepting the first load. Confirm breakdown pay and replacement arrangements separately."
 image: "/images/truck-prices.jpg"
@@ -75,3 +76,7 @@ Establish the actual condition and required action with maintenance. A future re
 ### Should I ask about breakdown pay before orientation?
 
 Yes. Request the written policy and an explanation of how claims are submitted. Include the answer when comparing offers.
+
+## Use the full walkaround checklist for the inspection itself
+
+This handover guide focuses on the assignment, defect records and repair support. Use the separate [pre-trip inspection checklist](../pre-trip-inspection-checklist/) alongside your equipment-specific training to organize the inspection of the actual tractor and trailer.

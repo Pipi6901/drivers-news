@@ -1,11 +1,12 @@
 ---
-title: "Before You Sign a Truck Lease-Purchase Deal, Test a Bad Week"
-description: "A strong settlement is only part of the picture. Model low miles, a repair and the cost of leaving before taking on truck payments."
+title: "Lease-Purchase Trucking: Pros, Cons and the Cost of a Bad Week"
+description: "Evaluate a lease-purchase trucking offer with low-mile and repair scenarios, written deductions and exit costs before taking on truck payments."
 slug: "truck-lease-purchase-offer-questions"
 category: "owner-operator"
 author: "editorial-team"
 kind: "guide"
 publishedAt: "2026-11-30T09:00:00Z"
+updatedAt: "2026-12-07T18:04:51Z"
 sources: ["https://www.fmcsa.dot.gov/sites/fmcsa.dot.gov/files/2025-01/TLTF%20Cover%20and%20Enclosure%20FINAL%201-16-25.pdf"]
 takeaway: "Calculate costs for an ordinary week and a difficult week, read the ownership and exit terms, and obtain independent contract advice before committing."
 image: "/images/diesel-update.jpg"

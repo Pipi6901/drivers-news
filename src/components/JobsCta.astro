@@ -10,8 +10,8 @@ const { placement = 'article' } = Astro.props;
 <aside class="jobs-band" aria-label="CDLscan driver reviews">
     <div>
         <p class="eyebrow">CDLscan</p>
-        <h2>Explore CDL driver reviews</h2>
-        <p>Learn more about the platform before your next application.</p>
+        <h2>Understand driver reviews before your next application</h2>
+        <p>CDLscan contains carrier-submitted reviews about drivers. Explore the platform for that part of hiring, or browse driver job listings.</p>
     </div>
-    <a class="btn" href={SITE.driverReviewsUrl} data-cta="cdlscan" data-placement={placement}>Visit CDLscan</a>
+    <div class="jobs-band-actions"><a class="btn" href={SITE.driverReviewsUrl} data-cta="cdlscan" data-placement={placement}>CDLscan driver reviews</a><a class="btn" href={SITE.jobsUrl} data-cta="jobs" data-placement={placement}>Find a CDL job</a></div>
 </aside>

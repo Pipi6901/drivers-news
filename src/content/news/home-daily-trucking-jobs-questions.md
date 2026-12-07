@@ -1,11 +1,12 @@
 ---
-title: "Home Daily Can Still Mean You Miss Dinner Every Night"
-description: "Ask about report times, shift length, terminal distance and days off before treating a local CDL job as a lifestyle upgrade."
+title: "Home Daily Trucking Jobs: Questions About Hours, Pay and Your Commute"
+description: "Ask about start times, shift length, terminal distance and paid work before deciding whether a home daily trucking job fits your life."
 slug: "home-daily-trucking-jobs-questions"
 category: "life-on-the-road"
 author: "editorial-team"
 kind: "guide"
 publishedAt: "2026-11-30T09:00:00Z"
+updatedAt: "2026-12-07T18:04:51Z"
 sources: ["https://www.bls.gov/OOH/transportation-and-material-moving/heavy-and-tractor-trailer-truck-drivers.htm"]
 takeaway: "Write down the full door-to-door schedule and the policy for delays. Choose a home-time arrangement that fits the hours your household actually needs."
 image: "/images/truck-parking.jpg"

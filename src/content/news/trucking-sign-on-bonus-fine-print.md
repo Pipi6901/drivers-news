@@ -1,11 +1,12 @@
 ---
-title: "A $10,000 Sign-On Bonus Is Worth a Closer Read"
-description: "When does the money arrive, what can stop a payment and what happens if you leave? Read the bonus as a schedule of conditions."
+title: "Truck Driver Sign-On Bonuses: Payment Schedules, Conditions and Repayment"
+description: "Read a truck driver sign-on bonus offer for payment dates, eligibility conditions and repayment terms before treating the advertised amount as guaranteed pay."
 slug: "trucking-sign-on-bonus-fine-print"
 category: "pay-jobs"
 author: "editorial-team"
 kind: "guide"
 publishedAt: "2026-11-30T09:00:00Z"
+updatedAt: "2026-12-07T18:04:51Z"
 sources: ["https://consumer.ftc.gov/consumer-alerts/2023/08/scammers-impersonate-well-known-companies-recruit-fake-jobs-linkedin-other-job-platforms"]
 takeaway: "Ask for the full bonus agreement and a dated payment schedule. Judge the job on regular pay and working conditions before adding conditional bonus money."
 image: "/images/truck-prices.jpg"

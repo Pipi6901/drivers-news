@@ -1,0 +1,13 @@
+<button type="button" class="print-guide" data-print-guide>Print this guide</button>
+<script is:inline data-keep>
+  document.querySelectorAll('[data-print-guide]').forEach((button) => {
+    if (button.dataset.printReady) return;
+    button.dataset.printReady = 'true';
+    button.addEventListener('click', () => window.print());
+  });
+</script>
+<style>
+.print-guide{display:inline-flex;align-items:center;justify-content:center;margin:0 0 22px;padding:10px 16px;min-height:44px;font:600 14px/1.4 system-ui,sans-serif;color:#243a43;background:#fff;border:1px solid #b9c7cc;border-radius:4px;cursor:pointer}
+.print-guide:focus-visible{outline:3px solid #ff4a18;outline-offset:3px}
+@media print{.print-guide{display:none!important}}
+</style>

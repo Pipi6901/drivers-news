@@ -1,0 +1,1 @@
+export const ADDITIONAL_PHOTOS = [{"src":"/images/pre-trip-inspection-checklist.jpg","title":"Truck inspection.jpg","author":"OregonDOT","source":"https://commons.wikimedia.org/wiki/File:Truck_inspection.jpg","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0/","width":1280,"height":1918}] as const;

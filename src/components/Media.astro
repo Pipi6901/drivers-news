@@ -17,7 +17,7 @@ const d = entry.data;
 <div class:list={['media', fill && 'fill']}>
 	{
 		d.image ? (
-			<img src={sitePath(d.image)} alt={d.imageAlt ?? ''} loading={eager ? 'eager' : 'lazy'} />
+			<img src={sitePath(d.image)} alt={d.imageAlt ?? ''} loading={eager ? 'eager' : 'lazy'} style={{'object-position': d.imagePosition ?? '50% 50%'}} />
 		) : (
 			<StoryArt category={d.category} />
 		)

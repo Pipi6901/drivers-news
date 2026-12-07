@@ -34,25 +34,25 @@ export const CATEGORIES: Record<CategorySlug, { name: string; description: strin
 			'Federal and state rules that affect CDL drivers: hours of service, medical cards, ELDs, drug and alcohol testing, English proficiency and more.',
 	},
 	'getting-your-cdl': {
-		name: 'Getting Your CDL',
+		name: 'New CDL Drivers',
 		description:
-			'How to get a commercial driver’s license: schools, ELDT training, permit tests, costs and new requirements.',
+			'First CDL jobs, training arrangements, trainer support and questions to ask before your first solo assignment.',
 	},
 	'pay-jobs': {
 		name: 'Pay & Jobs',
 		description: 'Driver pay, sign-on bonuses and job openings at carriers across the United States.',
 	},
 	'carrier-news': {
-		name: 'Carrier News',
-		description: 'Closures, bankruptcies, layoffs, mergers and hiring news from trucking companies.',
+		name: 'Carrier Research',
+		description: 'Read trucking company reviews, verify carrier details and compare the employer behind a job advertisement.',
 	},
 	'accidents-road-news': {
-		name: 'Accidents & Road News',
-		description: 'Major crashes, road closures and incidents that affect truck drivers.',
+		name: 'Road Conditions',
+		description: 'Road closures, truck detours, official travel information and safer trip-planning decisions.',
 	},
 	'trucks-equipment': {
 		name: 'Trucks & Equipment',
-		description: 'Truck reviews, new models, prices and equipment news for drivers and owner-operators.',
+		description: 'Pre-trip checklists, assigned-truck handovers, defect reports and maintenance support for CDL drivers.',
 	},
 	'owner-operator': {
 		name: 'Owner-Operator',

@@ -1,11 +1,12 @@
 ---
-title: "Your First CDL Job Should Teach You More Than How to Survive"
-description: "A new license opens the door. The training plan, trainer arrangement and first solo assignment determine what happens next."
+title: "Your First CDL Job: Training, Trainer Support and the First Solo Assignment"
+description: "Compare first CDL job offers by training pay, trainer arrangements, safety support and the first solo assignment before committing to orientation."
 slug: "first-cdl-job-no-experience"
 category: "getting-your-cdl"
 author: "editorial-team"
 kind: "guide"
 publishedAt: "2026-11-30T09:00:00Z"
+updatedAt: "2026-12-07T18:04:51Z"
 sources: ["https://www.fmcsa.dot.gov/registration/commercial-drivers-license/entry-level-driver-training-eldt", "https://tpr.fmcsa.dot.gov/"]
 takeaway: "Ask for the paid-training plan, trainer arrangement, upgrade criteria and exit costs before accepting a first CDL job."
 image: "/images/cdl-school-costs.jpg"

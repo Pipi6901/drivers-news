@@ -1,11 +1,12 @@
 ---
-title: "The 65-Cent Job Can Pay Less Than the 60-Cent Job"
-description: "Compare realistic weekly gross pay, paid miles and time away before choosing the bigger cents-per-mile number."
+title: "How to Compare CDL Job Offers: Weekly Pay, Miles and Unpaid Time"
+description: "Compare CDL job offers using realistic weekly gross pay, paid miles, waiting time and home time rather than cents per mile alone."
 slug: "compare-cdl-job-offers-weekly-pay"
 category: "pay-jobs"
 author: "editorial-team"
 kind: "guide"
 publishedAt: "2026-11-30T09:00:00Z"
+updatedAt: "2026-12-07T18:04:51Z"
 sources: ["https://www.bls.gov/OOH/transportation-and-material-moving/heavy-and-tractor-trailer-truck-drivers.htm"]
 takeaway: "Compare the same kind of week at both carriers. Use paid miles, accessorial pay, deductions and days away, with every assumption visible."
 image: "/images/sign-on-bonus.jpg"
@@ -46,3 +47,7 @@ Run a second version with fewer miles, a shop day or a delayed load. Ask which p
 Keep the completed comparison with the offer. It gives you something specific to revisit if the first few settlements differ from what was discussed. Use the same approach when reviewing a [sign-on bonus](../trucking-sign-on-bonus-fine-print/) or comparing [home-daily schedules](../home-daily-trucking-jobs-questions/).
 
 A job search also involves your work history. Have your employment dates and supporting records ready so the hiring conversation can move from an advertised rate to a fully reviewed offer.
+
+## Keep the other conditions beside the pay calculation
+
+Bring the same assumptions to your [recruiter conversation](../questions-to-ask-trucking-recruiter/). Check the [bonus schedule](../trucking-sign-on-bonus-fine-print/) separately from regular wages and compare [home-daily schedules](../home-daily-trucking-jobs-questions/) using actual report and finish times.

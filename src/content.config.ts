@@ -21,6 +21,8 @@ const news = defineCollection({
 		takeaway: z.string().min(40),
 		image: z.string().optional(),
 		imageAlt: z.string().optional(),
+		imageCaption: z.string().optional(),
+		imagePosition: z.string().optional(),
 		// A story is NOT public until someone changes this to false.
 		draft: z.boolean().default(true),
 	}),

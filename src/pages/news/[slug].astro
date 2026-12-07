@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import PrintGuide from '../../components/PrintGuide.astro';
 import JobsCta from '../../components/JobsCta.astro';
 import Media from '../../components/Media.astro';
 import NewsCard from '../../components/NewsCard.astro';
@@ -67,9 +68,11 @@ const hostOf = (url: string) => new URL(url).hostname.replace(/^www\./, '');
 			· {readingMinutes(entry.body)} min read
 		</p>
 
+		<PrintGuide />
 		<div class="article-hero">
 			<Media entry={entry} fill eager />
 		</div>
+		{d.imageCaption && <p class="article-caption">{d.imageCaption}</p>}
 
 		<div class="prose">
 			<Content />

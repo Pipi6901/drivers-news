@@ -1,11 +1,12 @@
 ---
-title: "Road Closed Ahead: A CDL Driver's Plan for a Safe Detour"
-description: "Check official closure details, truck restrictions and safe stopping options before choosing a detour. Give dispatch a useful update instead of a guessed ETA."
+title: "Road Closures and Truck Detours: How to Check Your Route"
+description: "Verify official road closures, truck restrictions, safe parking and available driving time before choosing a detour and updating dispatch."
 slug: "cdl-road-closure-detour-plan"
 category: "accidents-road-news"
 author: "editorial-team"
 kind: "guide"
 publishedAt: "2026-12-07T15:00:00+03:00"
+updatedAt: "2026-12-07T18:04:51Z"
 sources: ["https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-392/subpart-B/section-392.14", "https://home.511mn.org/help/RoadConditions.htm", "https://www.pa.gov/agencies/penndot/traveling-in-pa/safety/traffic-safety-driver-topics/heavy-trucks", "https://dot.ca.gov/programs/traffic-operations/legal-truck-access/truck-network-map"]
 takeaway: "Verify the closure and a truck-appropriate route before committing to a detour. Recheck conditions, available driving time and parking, then communicate the plan and its uncertainties to dispatch."
 image: "/images/road-closure.jpg"
@@ -75,3 +76,7 @@ Use it as part of coordination. Still check applicable restrictions, signs and a
 ### When should I update the customer?
 
 Use the carrier's communication process as soon as you have a meaningful change. Identify estimates and uncertainties, and set a time for the next update.
+
+## Check equipment before rebuilding the route
+
+A workable detour still requires equipment that is safe to operate. Complete your checks using the [pre-trip inspection guide](../pre-trip-inspection-checklist/), and ask [the recruiter](../questions-to-ask-trucking-recruiter/) how after-hours routing support works before joining a carrier.

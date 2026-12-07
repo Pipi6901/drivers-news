@@ -1,11 +1,12 @@
 ---
-title: "Check the Carrier's USDOT Number Before You Pack for Orientation"
-description: "A logo and a job advertisement are a starting point. Match the actual employer to its public carrier record and verified contact details."
+title: "How to Check a Trucking Company's USDOT Number Before Orientation"
+description: "Check a trucking company by its USDOT number, legal name and verified contact details before traveling to orientation or relying on a job advertisement."
 slug: "check-trucking-company-usdot-before-orientation"
 category: "carrier-news"
 author: "editorial-team"
 kind: "guide"
 publishedAt: "2026-11-30T09:00:00Z"
+updatedAt: "2026-12-07T18:04:51Z"
 sources: ["https://safer.fmcsa.dot.gov/CompanySnapshot.aspx", "https://consumer.ftc.gov/consumer-alerts/2023/08/scammers-impersonate-well-known-companies-recruit-fake-jobs-linkedin-other-job-platforms"]
 takeaway: "Match the employer's legal identity and USDOT number, review the public record carefully and resolve unexplained differences before traveling or sharing documents."
 image: "/images/road-closure.jpg"

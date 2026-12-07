@@ -1,6 +1,7 @@
 ---
 import { sitePath } from '../lib/site';
 import { TOPIC_COVERS } from '../lib/topic-covers';
+import { ADDITIONAL_PHOTOS } from '../lib/additional-photo-credits';
 import { CATEGORIES, CATEGORY_SLUGS, SITE } from '../config';
 import { categoryPath } from '../lib/news';
 import Icon from './Icon.astro';
@@ -49,4 +50,4 @@ const columns = [CATEGORY_SLUGS.slice(0, half), CATEGORY_SLUGS.slice(half)];
     {cover.licenseUrl ? <a href={cover.licenseUrl}>{cover.license}</a> : cover.license}
     {' '}· Cropped for topic banners.
   </li>
-))}</ul></details></div>
+))}{ADDITIONAL_PHOTOS.map((photo) => <li><a href={photo.source}>{photo.title}</a> — {photo.author} · <a href={photo.licenseUrl}>{photo.license}</a> · Resized and cropped for display.</li>)}</ul></details></div>
