@@ -80,7 +80,6 @@ const ldJson = (data: object) => JSON.stringify(data).replace(/</g, '\\u003c');
 		{section && <meta property="article:section" content={section} />}
 
 		{jsonLd.map((data) => <script type="application/ld+json" set:html={ldJson(data)} />)}
-		<Analytics />
 	</head>
 	<body>
 		<a class="skip" href="#main">Skip to content</a>
@@ -91,6 +90,7 @@ const ldJson = (data: object) => JSON.stringify(data).replace(/</g, '\\u003c');
 			</div>
 		</main>
 		<Footer />
+		<Analytics measurementId="G-2H7GY13M2K" />
 		<!-- Arrows of the slider and the carousels. Without JavaScript the arrows stay hidden and everything can still be swiped or scrolled. -->
 		<script is:inline data-keep>
 			document.documentElement.classList.add('has-js');

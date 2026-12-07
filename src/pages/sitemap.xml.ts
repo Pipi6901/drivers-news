@@ -17,6 +17,7 @@ export async function GET({ site }: APIContext) {
 		{ path: '/about/' },
 		{ path: '/editorial-policy/' },
 		{ path: '/contact/' },
+		{ path: '/privacy/' },
 	];
 
 	// An empty category or author page is noindex, so it stays out of the sitemap too.

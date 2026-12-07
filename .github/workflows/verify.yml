@@ -29,6 +29,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
+      - run: node --test scripts/analytics-consent.test.mjs
       - run: npm run build
       - name: Verify pages, topic covers and deployed links
         run: |
@@ -40,7 +41,7 @@ jobs:
           const origin = process.env.SITE_URL;
           const pages = readdirSync('dist/news', { withFileTypes: true })
             .filter((entry) => entry.isDirectory());
-          assert.equal(pages.length, 10, 'Expected ten article pages');
+          assert.equal(pages.length, 12, 'Expected twelve article pages');
           const categories = readdirSync('dist/category', { withFileTypes: true })
             .filter((entry) => entry.isDirectory());
           const pngSizes = [['favicon-32.png', 32], ['apple-touch-icon.png', 180]];
@@ -78,7 +79,7 @@ jobs:
           }
           const sitemap = readFileSync('dist/sitemap.xml', 'utf8');
           assert.ok(sitemap.includes(origin + base + '/news/'));
-          console.log('Verified homepage, all category covers, ten articles, canonical URLs, local links and assets.');
+          console.log('Verified homepage, all category covers, twelve articles, canonical URLs, local links and assets.');
           NODE
       - uses: actions/upload-pages-artifact@v5
         with:

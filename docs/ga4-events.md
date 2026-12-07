@@ -1,45 +1,25 @@
-# Google Analytics 4: что измеряем
+# Google Analytics 4
 
-Код аналитики лежит в `src/components/Analytics.astro`. **Он выключен, пока не выполнены оба условия:**
-1. задана переменная сборки `PUBLIC_GA_ID` (идентификатор вида `G-XXXXXXXXXX`);
-2. в `SITE_URL` настоящий домен (на заглушке `example.com` аналитика не включается никогда).
+Updated December 7, 2026. Account: CDL Editorial Sites (418903660).
 
-Если идентификатор неверного формата, аналитика тоже не включается.
+- Drivers News: property 567745295, stream 16498346748, measurement ID G-2H7GY13M2K.
+- CDL Career Desk: property 567712704, stream 16498321605, measurement ID G-DFHF29R96D. Its current stream address is the working GitHub Pages site.
 
-## Как подключить
+The public measurement IDs are passed from Base.astro. PUBLIC_GA_ID can override them at build time; no Vercel environment-variable edit is needed.
 
-1. В GA4: Администратор → Создать ресурс → веб-поток с адресом сайта. Скопировать «Идентификатор потока измерения» (`G-…`).
-2. В DigitalOcean App Platform добавить переменную `PUBLIC_GA_ID` со значением идентификатора. Область: **BUILD_TIME** (как у `SITE_URL`). Для этого в `.do/app.yaml` в блок `envs` нужно добавить такую же запись, как у `SITE_URL`.
-3. Передеплоить сайт. Проверить: GA4 → Отчёты → «В реальном времени» (появляются через 10–30 минут после первого визита).
-4. Отметить `job_cta_click` как ключевое событие: Администратор → События → включить «Отметить как ключевое». Именно оно показывает, сколько читателей перешли на вакансии, то есть главную цель сайта.
+## Consent and privacy
+No Google tag is requested before Allow analytics. Only necessary saves a denial. Choices are kept separately by measurement ID in localStorage for 180 days. Browser Do Not Track / Global Privacy Control prevents loading. Analytics choices in the footer reopens the banner; withdrawing consent disables the property, clears the site's prefixed cookies and reloads. The /privacy/ page explains this behavior.
 
-## События
+Enhanced measurement and Google Signals are off. Advertising consent stays denied. Page and referrer URLs sent by our code omit query strings and fragments. No form fields, driver record details or report files are collected by our events.
 
-Посетители с включёнными в браузере «Do Not Track» или «Global Privacy Control» не отслеживаются совсем (ни просмотры, ни события). Рекламные функции Google Signals и персонализация рекламы выключены.
+## Events
+| Event | Trigger | Parameters |
+| --- | --- | --- |
+| page_view | A page opens after consent | Clean page_location, page_referrer, page_title |
+| cdlscan_click | A link to CDLscan / CDLscan PRO is followed | destination_host, destination_path |
+| article_read | The end-of-article takeaway or references appears after consent | article_path |
 
-| Событие | Когда | Параметры |
-|---|---|---|
-| `page_view` | открытие любой страницы (автоматически) | стандартные |
-| `job_cta_click` | клик по любой ссылке на job.cdlscan.com | `placement`: где нажали (`header-icon`, `header-box`, `home-widget-local`, `home-widget-otr`, `home-widget-owner`, `home-widget-new`, `home-widget-all`, `home-promo`, `home-bottom`, `article-bottom`, `footer`), `page_path` |
-| `story_click` | клик по ссылке на статью | `placement`: `slider`, `mosaic`, `recent_news`, `editors_picks`, `strip`, `related`, `listing`, `header`, `footer`, `other`; `story_path` |
-| `article_read` | читатель дошёл до блока «What it means for drivers» (конец текста) | `story_slug`, `category` |
-| `source_click` | клик по ссылке на первоисточник | `link_domain`, `page_path` |
-| `carousel_arrow` | стрелки слайдера и блока «Editors’ picks» | `carousel` (`slider` или `editors_picks`), `direction` (`prev`/`next`) |
+article_read is a reading-depth proxy, not proof of reading. Analytics is incomplete when visitors decline, use privacy controls or block tags. Search Console and Bing measure search separately.
 
-### Что зарегистрировать в GA4 (Администратор → Специальные определения)
-
-Чтобы параметры появились в отчётах, их нужно завести как «пользовательские параметры события» (область: событие): `placement`, `story_slug`, `category`, `link_domain`, `carousel`. Без этого GA4 хранит их, но не показывает в обычных отчётах.
-
-## Какие вопросы это закрывает
-
-- **Приводят ли новости читателей на вакансии?** `job_cta_click` в разрезе `placement` и `page_path` (с каких статей и блоков нажимают).
-- **Какие рубрики читают до конца?** `article_read` по `category`.
-- **Какие блоки главной работают?** `story_click` по `placement`.
-- **Читают ли источники?** `source_click`: если такие клики есть, читатели проверяют факты, а это хорошо для доверия.
-
-## Ограничения и что учесть
-
-- Событие `article_read` считается по появлению блока «What it means for drivers» на экране, а не по времени чтения. Это грубая оценка «дочитал».
-- Настоящий `IntersectionObserver` при проверке в браузерной панели приложения не запускался (окно без фокуса). Логика отправки события проверена подменой наблюдателя, остальные события проверены кликами. После выкладки стоит один раз проверить `article_read` вручную в отчёте «В реальном времени».
-- Сайт для читателей из США. Если появится аудитория из ЕС, потребуется баннер согласия на cookie: сейчас его нет. Решение по этому вопросу за руководителем.
-- Собирается только поведение на сайте (клики и дочитывание). Имён, почты и других личных данных здесь нет.
+## Validation
+Run node --test scripts/analytics-consent.test.mjs. Then verify a published page: before consent there is no Google tag; after consent one gtag.js script loads with the correct G- ID. Check the appropriate GA4 real-time report for received page_view / cdlscan_click events. Real-time receipt and normal report processing are distinct; reports may lag.
